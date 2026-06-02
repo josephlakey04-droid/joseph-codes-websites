@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Joseph Lakey — Web Developer Pretoria</title>
+<meta name="description" content="Affordable professional websites for small businesses in Pretoria. Joseph Lakey — Web Developer & Designer."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0a0a0a;
+    --black2: #111111;
+    --black3: #1a1a1a;
+    --gold: #c9a84c;
+    --gold-light: #e2c97e;
+    --gold-dim: rgba(201,168,76,0.15);
+    --gold-border: rgba(201,168,76,0.3);
+    --white: #f5f0e8;
+    --white-dim: rgba(245,240,232,0.6);
+    --white-faint: rgba(245,240,232,0.08);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NOISE TEXTURE */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--gold-border);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+    text-decoration: none;
+  }
+
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    color: var(--white-dim);
+    text-decoration: none;
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    background: var(--gold);
+    color: var(--black);
+    padding: 0.55rem 1.4rem;
+    border-radius: 2px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* HERO */
+  #home {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding: 8rem 4rem 4rem;
+    overflow: hidden;
+  }
+
+  .hero-bg-line {
+    position: absolute;
+    top: 0; right: 0;
+    width: 55%;
+    height: 100%;
+    background: linear-gradient(135deg, transparent 40%, rgba(201,168,76,0.04) 100%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--gold-dim);
+    border: 1px solid var(--gold-border);
+    color: var(--gold);
+    padding: 0.35rem 1rem;
+    border-radius: 2px;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s ease 0.1s both;
+  }
+
+  h1 span { color: var(--gold); }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--white-dim);
+    max-width: 520px;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.8s ease 0.2s both;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    animation: fadeUp 0.8s ease 0.3s both;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--black);
+    padding: 0.85rem 2rem;
+    border-radius: 2px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  .btn-secondary {
+    border: 1px solid var(--gold-border);
+    color: var(--gold);
+    padding: 0.85rem 2rem;
+    border-radius: 2px;
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-secondary:hover { background: var(--gold-dim); transform: translateY(-2px); }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    margin-top: 4rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--gold-border);
+    animation: fadeUp 0.8s ease 0.4s both;
+  }
+
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--white-dim);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 0.3rem;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SECTIONS */
+  section { padding: 6rem 4rem; position: relative; }
+
+  .section-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+  }
+
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+
+  /* SERVICES */
+  #services { background: var(--black2); }
+
+  .services-intro {
+    max-width: 560px;
+    color: var(--white-dim);
+    margin-bottom: 3.5rem;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5px;
+    background: var(--gold-border);
+    border: 1px solid var(--gold-border);
+  }
+
+  .service-card {
+    background: var(--black2);
+    padding: 2.5rem;
+    transition: background 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    display: none;
+  }
+
+  .service-card:hover { background: var(--black3); }
+  .service-card:hover::before { height: 100%; }
+
+  .service-icon {
+    font-size: 1.8rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .service-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 0.7rem;
+  }
+
+  .service-desc {
+    font-size: 0.88rem;
+    color: var(--white-dim);
+    line-height: 1.8;
+  }
+
+  .service-price {
+    margin-top: 1.5rem;
+    font-size: 0.8rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* PROCESS */
+  #process { background: var(--black); }
+
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0;
+    margin-top: 3rem;
+    position: relative;
+  }
+
+
+
+  .step {
+    padding: 0 2rem 2rem 0;
+    position: relative;
+  }
+
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--gold-border);
+    line-height: 1;
+    margin-bottom: 1rem;
+    position: relative;
+  }
+
+  .step-dot {
+    width: 12px; height: 12px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: absolute;
+    top: 1.5rem; left: 0;
+    border: 2px solid var(--black);
+    box-shadow: 0 0 0 4px var(--gold-dim);
+  }
+
+  .step-title {
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+  }
+
+  .step-desc {
+    font-size: 0.82rem;
+    color: var(--white-dim);
+    line-height: 1.7;
+  }
+
+  /* PORTFOLIO */
+  #portfolio { background: var(--black2); }
+
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .portfolio-card {
+    border: 1px solid var(--gold-border);
+    background: var(--black3);
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+
+  .portfolio-card:hover { transform: translateY(-4px); border-color: var(--gold); }
+
+  .portfolio-thumb {
+    height: 180px;
+    background: linear-gradient(135deg, var(--black3) 0%, #1e1a0f 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid var(--gold-border);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .portfolio-thumb::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 20px,
+      rgba(201,168,76,0.03) 20px,
+      rgba(201,168,76,0.03) 21px
+    );
+  }
+
+  .portfolio-info { padding: 1.5rem; }
+
+  .portfolio-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .portfolio-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+  }
+
+  .portfolio-desc {
+    font-size: 0.82rem;
+    color: var(--white-dim);
+  }
+
+  .coming-soon-badge {
+    display: inline-block;
+    background: var(--gold-dim);
+    border: 1px solid var(--gold-border);
+    color: var(--gold);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.6rem;
+    border-radius: 2px;
+    margin-top: 0.8rem;
+  }
+
+  /* WHY ME */
+  #why { background: var(--black); }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    margin-top: 2rem;
+  }
+
+  .why-list { list-style: none; display: flex; flex-direction: column; gap: 1.5rem; }
+
+  .why-item {
+    display: flex;
+    gap: 1.2rem;
+    align-items: flex-start;
+  }
+
+  .why-icon {
+    width: 36px; height: 36px;
+    background: var(--gold-dim);
+    border: 1px solid var(--gold-border);
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--gold);
+    font-size: 1rem;
+  }
+
+  .why-text-title {
+    font-weight: 500;
+    margin-bottom: 0.2rem;
+    font-size: 0.95rem;
+  }
+
+  .why-text-desc {
+    font-size: 0.82rem;
+    color: var(--white-dim);
+  }
+
+  .why-cta-box {
+    background: var(--black2);
+    border: 1px solid var(--gold-border);
+    padding: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .why-cta-box::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: var(--gold-dim);
+    filter: blur(40px);
+  }
+
+  .why-cta-box h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+
+  .why-cta-box p {
+    font-size: 0.88rem;
+    color: var(--white-dim);
+    margin-bottom: 2rem;
+    line-height: 1.8;
+  }
+
+  .price-tag {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 0.3rem;
+  }
+
+  .price-sub {
+    font-size: 0.78rem;
+    color: var(--white-dim);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+  }
+
+  /* CONTACT */
+  #contact { background: var(--black2); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    margin-top: 3rem;
+  }
+
+  .contact-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+  }
+
+  .contact-info p {
+    font-size: 0.88rem;
+    color: var(--white-dim);
+    margin-bottom: 2rem;
+    line-height: 1.8;
+  }
+
+  .contact-links { display: flex; flex-direction: column; gap: 0.8rem; }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: var(--white-dim);
+    text-decoration: none;
+    font-size: 0.88rem;
+    transition: color 0.2s;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--white-faint);
+  }
+
+  .contact-link:hover { color: var(--gold); }
+
+  .contact-link-icon {
+    width: 32px; height: 32px;
+    background: var(--gold-dim);
+    border: 1px solid var(--gold-border);
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+
+  .form-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .form-input, .form-textarea {
+    background: var(--black3);
+    border: 1px solid var(--gold-border);
+    color: var(--white);
+    padding: 0.85rem 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    border-radius: 2px;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+
+  .form-input:focus, .form-textarea:focus { border-color: var(--gold); }
+  .form-textarea { resize: vertical; min-height: 120px; }
+
+  .form-submit {
+    background: var(--gold);
+    color: var(--black);
+    border: none;
+    padding: 0.9rem 2rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    align-self: flex-start;
+  }
+
+  .form-submit:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  /* FOOTER */
+  footer {
+    background: var(--black);
+    border-top: 1px solid var(--gold-border);
+    padding: 2rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--gold);
+  }
+
+  .footer-copy {
+    font-size: 0.78rem;
+    color: var(--white-dim);
+  }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    #home { padding: 7rem 1.5rem 3rem; }
+    section { padding: 4rem 1.5rem; }
+    .why-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; padding: 1.5rem; }
+    .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+    .process-steps::before { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#home" class="nav-logo">JL</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#why">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="https://wa.me/27733664998" target="_blank" class="nav-cta">WhatsApp Me</a>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg-line"></div>
+  <div>
+    <div class="hero-badge">Available for new clients · Pretoria</div>
+    <h1>Your business<br/>deserves to be<br/><span>found online.</span></h1>
+    <p class="hero-sub">I build professional, affordable websites for small businesses across Pretoria — so your customers can find you, trust you, and contact you.</p>
+    <div class="hero-actions">
+      <a href="https://wa.me/27733664998" target="_blank" class="btn-primary">Get a Free Quote</a>
+      <a href="#portfolio" class="btn-secondary">See My Work</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">R2,500</div>
+        <div class="stat-label">Starting price</div>
+      </div>
+      <div>
+        <div class="stat-num">5</div>
+        <div class="stat-label">Days to deliver</div>
+      </div>
+      <div>
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Satisfaction focus</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="reveal">
+    <p class="section-label">What I offer</p>
+    <h2>Everything your business<br/>needs online</h2>
+    <p class="services-intro">No confusing tech talk. Just a clean, professional website that works on phones and computers — ready in days, not months.</p>
+  </div>
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <div class="service-icon">🏠</div>
+      <div class="service-title">Starter Website</div>
+      <p class="service-desc">A clean 3-page site — Home, About, and Contact. Perfect if you just need to exist online and look professional.</p>
+      <div class="service-price">From R2,500 once-off</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">⭐</div>
+      <div class="service-title">Business Website</div>
+      <p class="service-desc">A full 5-page site with Home, About, Services, Gallery, and Contact. Ideal for hair salons, tutors, contractors, and more.</p>
+      <div class="service-price">From R3,500 once-off</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📱</div>
+      <div class="service-title">Mobile-Ready Design</div>
+      <p class="service-desc">Every site I build looks great on phones. Most of your customers will find you on mobile first — so it has to work.</p>
+      <div class="service-price">Included in every package</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔧</div>
+      <div class="service-title">Monthly Maintenance</div>
+      <p class="service-desc">I'll keep your site updated, secure, and running smoothly every month. Just R300–R500/month, no tech skills needed from you.</p>
+      <div class="service-price">From R300/month</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="reveal">
+    <p class="section-label">How it works</p>
+    <h2>Simple. Fast. Done.</h2>
+  </div>
+  <div class="process-steps reveal">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-title">We chat on WhatsApp</div>
+      <p class="step-desc">You tell me about your business — what you do, who your customers are, and what you need. No technical knowledge required.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-title">You approve the plan</div>
+      <p class="step-desc">I send you a simple outline of your site and you pay 50% upfront. Then I get to work.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-title">Site goes live</div>
+      <p class="step-desc">Within 5 days you get a live website. You pay the remaining 50% and you're online — for good.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-title">Ongoing support</div>
+      <p class="step-desc">I'm always a WhatsApp message away. Need to update your hours or add a photo? I've got you.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="reveal">
+    <p class="section-label">My work</p>
+    <h2>Recent projects</h2>
+  </div>
+  <div class="portfolio-grid reveal">
+    <div class="portfolio-card">
+      <div class="portfolio-thumb">Thabo's Plumbing</div>
+      <div class="portfolio-info">
+        <div class="portfolio-tag">Contractor · Pretoria</div>
+        <div class="portfolio-name">Thabo's Plumbing Services</div>
+        <p class="portfolio-desc">5-page business site with services list, contact form, and WhatsApp button. Mobile-first design.</p>
+      </div>
+    </div>
+    <div class="portfolio-card">
+      <div class="portfolio-thumb">Glow Studio</div>
+      <div class="portfolio-info">
+        <div class="portfolio-tag">Hair Salon · Soshanguve</div>
+        <div class="portfolio-name">Glow Hair Studio</div>
+        <p class="portfolio-desc">Booking-focused site with services menu, gallery section, and Google Maps integration.</p>
+      </div>
+    </div>
+    <div class="portfolio-card">
+      <div class="portfolio-thumb" style="font-size:1.2rem;letter-spacing:0.05em;">Your Business Here</div>
+      <div class="portfolio-info">
+        <div class="portfolio-tag">Your industry · Your area</div>
+        <div class="portfolio-name">Your Business Name</div>
+        <p class="portfolio-desc">Taking on new clients right now. Let's build something great for your business this week.</p>
+        <span class="coming-soon-badge">Book a slot →</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY ME -->
+<section id="why">
+  <div class="why-grid">
+    <div class="reveal">
+      <p class="section-label">Why choose me</p>
+      <h2>Local, affordable,<br/>and reliable</h2>
+      <ul class="why-list" style="margin-top:2rem">
+        <li class="why-item">
+          <div class="why-icon">📍</div>
+          <div>
+            <div class="why-text-title">Based in Pretoria</div>
+            <p class="why-text-desc">I'm local, just like your customers. I understand the market and I'm easy to reach.</p>
+          </div>
+        </li>
+        <li class="why-item">
+          <div class="why-icon">💬</div>
+          <div>
+            <div class="why-text-title">WhatsApp-first communication</div>
+            <p class="why-text-desc">No emails back and forth. We sort everything on WhatsApp — fast and easy.</p>
+          </div>
+        </li>
+        <li class="why-item">
+          <div class="why-icon">⚡</div>
+          <div>
+            <div class="why-text-title">Fast turnaround</div>
+            <p class="why-text-desc">Most sites are done within 3–5 days. You won't wait weeks to get online.</p>
+          </div>
+        </li>
+        <li class="why-item">
+          <div class="why-icon">🤝</div>
+          <div>
+            <div class="why-text-title">No payment until you're happy</div>
+            <p class="why-text-desc">Final 50% is only due once you've seen the site and approved it.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <div class="why-cta-box reveal">
+      <h3>Ready to get your business online?</h3>
+      <p>A professional website makes your business look credible, gets you found on Google, and lets customers contact you 24/7 — even while you sleep.</p>
+      <div class="price-tag">R2,500</div>
+      <div class="price-sub">Starting price · once-off</div>
+      <a href="https://wa.me/27733664998" target="_blank" class="btn-primary">WhatsApp Me Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="reveal">
+    <p class="section-label">Get in touch</p>
+    <h2>Let's build your<br/>website this week</h2>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <h3>Prefer to message directly?</h3>
+      <p>WhatsApp is the fastest way to reach me. I usually reply within a few hours. Tell me your business name and what kind of site you need — and we'll take it from there.</p>
+      <div class="contact-links">
+        <a href="https://wa.me/27733664998" target="_blank" class="contact-link">
+          <div class="contact-link-icon">💬</div>
+          WhatsApp: +27 73 366 4998
+        </a>
+        <a href="mailto:josephlakey04@icloud.com" class="contact-link">
+          <div class="contact-link-icon">✉️</div>
+          josephlakey04@icloud.com
+        </a>
+        <a href="https://instagram.com/jj_lakey" target="_blank" class="contact-link">
+          <div class="contact-link-icon">📸</div>
+          @jj_lakey on Instagram
+        </a>
+        <div class="contact-link" style="cursor:default">
+          <div class="contact-link-icon">📍</div>
+          Pretoria, South Africa
+        </div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="contact-form">
+        <div class="form-group">
+          <label class="form-label">Your name</label>
+          <input type="text" class="form-input" placeholder="e.g. Thabo Nkosi"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Your WhatsApp number</label>
+          <input type="tel" class="form-input" placeholder="e.g. 073 123 4567"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Tell me about your business</label>
+          <textarea class="form-textarea" placeholder="e.g. I run a hair salon in Soshanguve and need a website with my services and contact details..."></textarea>
+        </div>
+        <button class="form-submit" onclick="handleSubmit()">Send Message</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Joseph Lakey</div>
+  <div class="footer-copy">© 2026 · Web Developer · Pretoria, South Africa</div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+
+  // Form handler
+  function handleSubmit() {
+    const name = document.querySelector('input[type="text"]').value;
+    const phone = document.querySelector('input[type="tel"]').value;
+    const message = document.querySelector('textarea').value;
+    if (!name || !message) { alert('Please fill in your name and message.'); return; }
+    const text = encodeURIComponent(`Hi Joseph! My name is ${name}. ${message}${phone ? ' My number: ' + phone : ''}`);
+    window.open(`https://wa.me/27733664998?text=${text}`, '_blank');
+  }
+</script>
+</body>
+</html>
